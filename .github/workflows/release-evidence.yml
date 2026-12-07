@@ -24,7 +24,7 @@ jobs:
       CI_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
       CI_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
-      - uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - name: Validate the release tag
@@ -43,7 +43,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           ref: ${{ github.event.release.tag_name }}
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26.13.0"
           cache: npm
@@ -89,7 +89,7 @@ jobs:
       RELEASE_TAG: ${{ github.event.release.tag_name }}
       RUN_ID: ${{ github.run_id }}
     steps:
-      - uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - name: Download verified evidence
