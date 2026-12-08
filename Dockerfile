@@ -1,4 +1,4 @@
-FROM node:lts-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+FROM node:lts-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS build
 
 WORKDIR /app
 COPY package.json package-lock.json tsconfig.json ./
@@ -8,7 +8,7 @@ RUN npm run build \
     && npm prune --omit=dev --ignore-scripts \
     && find node_modules -type f \( -name '*.d.ts' -o -name '*.map' \) -delete
 
-FROM node:lts-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS runtime
+FROM node:lts-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS runtime
 ENV NODE_ENV=production
 WORKDIR /mcp
 COPY --from=build --chown=node:node /app/package.json ./package.json
